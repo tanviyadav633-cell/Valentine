@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Background */
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffc3a0,#ffafbd);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+  overflow:hidden;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Floating hearts */
+.heart-float{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Intro */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  animation:fadeOut 1.5s forwards;
+  animation-delay:4s;
+}
+
+.intro h1{
+  color:#e50914;
+  font-size:70px;
+  letter-spacing:10px;
+  animation:zoomIn 3s forwards;
+}
+
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(.6)}
+  to{opacity:1;transform:scale(1.2)}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden}
+}
+
+/* Card */
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  max-width:350px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  opacity:0;
+  animation:showCard 1s forwards 4.5s;
+  position:relative;
+}
+
+@keyframes showCard{to{opacity:1}}
+
+.heart{
+  font-size:45px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{50%{transform:scale(1.3)}}
+
+/* Photo */
+.love-photo{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid #ff7eb3;
+  margin:10px 0;
+  display:none;
+}
+
+button{
+  padding:12px 20px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  margin:8px;
+  font-weight:bold;
+}
+
+#yesBtn{background:#e63946;color:white}
+#noBtn{background:#999;color:white;position:absolute}
+
+.yes-message{
+  display:none;
+  color:#e63946;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.music-btn{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  background:white;
+  padding:12px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart-float";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+<!-- Intro -->
+<div class="intro">
+  <h1>LOVE</h1>
+</div>
+
+<!-- Card -->
+<div class="card">
+
+<div class="heart">❤️</div>
+
+<img src="tp.jpeg" id="photo" class="love-photo">
+
+<h2>Hey pillu 💕</h2>
+
+<p>
+I love you in every life and every world.
+You’re my favorite adventure 🌍
+</p>
+
+<p><strong>Will you be my Valentine? 🌹</strong></p>
+
+<button id="yesBtn" onclick="acceptLove()">YES, ALWAYS 💖</button>
+<button id="noBtn" onmouseover="moveButton()">No 😏</button>
+
+<div id="loveText"
+style="
+display:none;
+margin-top:15px;
+font-family:cursive;
+font-size:28px;
+line-height:1.4;
+color:#e63946;
+text-align:center;
+background:linear-gradient(45deg,#ffafbd,#ffc3a0);
+padding:12px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+animation:fadeIn 1.5s ease forwards;
+">
+🐧 Pillu… now you're all Tanu’s 🦄💞 <br>
+Forever locked with me 🔐❤️
+</div>
+
+
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+<source src="Blue-Yung-Kai.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<script>
+function acceptLove(){
+  document.getElementById("loveText").style.display="block";
+  document.getElementById("photo").style.display="block";
+  document.getElementById("noBtn").style.display="none";
+
+  const music=document.getElementById("bgMusic");
+  music.play().catch(()=>{});
+
+  heartBlast();
+  showAnimals();
+}
+
+function moveButton(){
+  const btn=document.getElementById("noBtn");
+  btn.style.transform=
+    `translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+function toggleMusic(){
+  const music=document.getElementById("bgMusic");
+  music.paused?music.play():music.pause();
+}
+
+/* Heart Blast */
+function heartBlast(){
+  for(let i=0;i<30;i++){
+    const heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.style.position="fixed";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.fontSize="20px";
+    heart.style.transition="1.5s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.style.transform=
+        `translate(${Math.random()*600-300}px,
+                   ${Math.random()*600-300}px)`;
+      heart.style.opacity="0";
+    },10);
+
+    setTimeout(()=>heart.remove(),1500);
+  }
+}
+
+/* Animals */
+function showAnimals(){
+  const penguin=document.createElement("div");
+  penguin.innerHTML="🐧";
+  penguin.style.position="fixed";
+  penguin.style.left="20%";
+  penguin.style.bottom="0";
+  penguin.style.fontSize="40px";
+  penguin.style.transition="2s";
+  document.body.appendChild(penguin);
+
+  const unicorn=document.createElement("div");
+  unicorn.innerHTML="🦄";
+  unicorn.style.position="fixed";
+  unicorn.style.right="20%";
+  unicorn.style.bottom="0";
+  unicorn.style.fontSize="40px";
+  unicorn.style.transition="2s";
+  document.body.appendChild(unicorn);
+
+  setTimeout(()=>{
+    penguin.style.bottom="120px";
+    unicorn.style.bottom="120px";
+  },100);
+}
+</script>
+
+</body>
+</html>
